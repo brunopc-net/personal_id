@@ -1,0 +1,518 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111318">
+
+  <title>Emergency Contact | Bruno Pettersen-Coulombe</title>
+  <meta name="description" content="Personal emergency information and contact details.">
+  <meta name="robots" content="noindex, nofollow">
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #111318;
+      --surface: #1b1e26;
+      --surface-light: #232732;
+      --border: #303540;
+      --text: #f2f3f5;
+      --muted: #9ba3b2;
+      --red: #ef5350;
+      --green: #69d5a1;
+      --blue: #83b8ff;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(100% - 36px, 720px);
+      margin: auto;
+    }
+
+    header {
+      padding: 48px 0 30px;
+    }
+
+    .eyebrow {
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(29px, 6vw, 43px);
+      line-height: 1.15;
+      letter-spacing: -1.5px;
+      margin: 12px 0 8px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .language {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .language a:hover {
+      color: white;
+    }
+
+    .emergency-banner {
+      background: rgba(239, 83, 80, .09);
+      border: 1px solid rgba(239, 83, 80, .4);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 32px;
+    }
+
+    .emergency-banner strong {
+      display: block;
+      color: var(--red);
+      font-size: 13px;
+      letter-spacing: .8px;
+      margin-bottom: 5px;
+    }
+
+    .emergency-banner p {
+      font-size: 13px;
+      margin: 0;
+      color: #d4d7df;
+    }
+
+    section {
+      margin: 32px 0;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-bottom: 15px;
+    }
+
+    .section-heading h2 {
+      font-size: 17px;
+      letter-spacing: -.3px;
+      margin: 0;
+    }
+
+    .section-heading .number {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 12px;
+    }
+
+    .medical-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .medical-item {
+      background: var(--surface-light);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .medical-item .label {
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .7px;
+      margin-bottom: 5px;
+    }
+
+    .medical-item .value {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .blood-type {
+      color: var(--red);
+      font-size: 24px !important;
+    }
+
+    .contact {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .contact:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .contact:first-child {
+      padding-top: 0;
+    }
+
+    .contact-name {
+      font-weight: 650;
+      font-size: 14px;
+    }
+
+    .contact-role {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .action {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      border: 1px solid var(--border);
+      background: var(--surface-light);
+      border-radius: 9px;
+      padding: 9px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background .2s;
+    }
+
+    .action:hover {
+      background: #343b49;
+    }
+
+    .action.green {
+      color: var(--green);
+      border-color: rgba(105, 213, 161, .3);
+    }
+
+    .action.red {
+      color: var(--red);
+      border-color: rgba(239, 83, 80, .3);
+    }
+
+    .bike-description {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 6px 0 16px;
+    }
+
+    .bike-details {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .bike-details div {
+      background: var(--surface-light);
+      padding: 12px;
+      border-radius: 9px;
+    }
+
+    .bike-details small {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      text-transform: uppercase;
+    }
+
+    .bike-details strong {
+      font-size: 13px;
+    }
+
+    .socials {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .social {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 15px;
+      font-size: 13px;
+      font-weight: 650;
+      transition: border-color .2s;
+    }
+
+    .social:hover {
+      border-color: var(--blue);
+    }
+
+    .social span:last-child {
+      color: var(--muted);
+    }
+
+    .small-note {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 48px;
+      padding: 24px 0 40px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    footer .footer-name {
+      color: var(--text);
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    @media (max-width: 440px) {
+      header {
+        padding-top: 35px;
+      }
+
+      .contact {
+        align-items: flex-start;
+      }
+
+      .action {
+        padding: 9px 11px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+
+    <!-- IDENTITY -->
+    <header>
+      <div class="eyebrow">Personal identification / Identification personnelle</div>
+
+      <h1>Bruno Pettersen-Coulombe</h1>
+
+      <div class="subtitle">
+        Emergency information & contact details<br>
+        Informations d'urgence et coordonnées
+      </div>
+
+      <nav class="language">
+        <a href="#medical">Medical / Médical</a>
+        <a href="#contacts">Contacts</a>
+        <a href="#bike">Bicycle / Vélo</a>
+      </nav>
+    </header>
+
+    <!-- EMERGENCY -->
+    <div class="emergency-banner">
+      <strong>IN CASE OF MEDICAL EMERGENCY</strong>
+      <p>
+        If I am unconscious or unable to communicate,
+        please check the medical information below and
+        contact my emergency contacts.
+      </p>
+      <p style="margin-top:8px">
+        En cas d'incapacité à communiquer, veuillez consulter
+        les informations médicales et contacter mes proches.
+      </p>
+    </div>
+
+    <!-- MEDICAL -->
+    <section id="medical">
+      <div class="section-heading">
+        <span class="number">01</span>
+        <h2>Medical information / Informations médicales</h2>
+      </div>
+
+      <div class="card">
+        <div class="medical-grid">
+
+          <div class="medical-item">
+            <div class="label">Blood type / Groupe sanguin</div>
+            <div class="value blood-type">VERIFY</div>
+          </div>
+
+          <div class="medical-item">
+            <div class="label">Allergies / Allergies</div>
+            <div class="value">VERIFY</div>
+          </div>
+
+          <div class="medical-item">
+            <div class="label">Medications / Médicaments</div>
+            <div class="value">VERIFY</div>
+          </div>
+
+          <div class="medical-item">
+            <div class="label">Medical history / Antécédents</div>
+            <div class="value">VERIFY</div>
+          </div>
+
+        </div>
+
+        <p class="small-note" style="margin-bottom:0">
+          Medical information is provided for reference only.
+          It does not replace professional medical assessment.
+          / Informations fournies à titre indicatif seulement.
+        </p>
+      </div>
+    </section>
+
+    <!-- EMERGENCY CONTACTS -->
+    <section id="contacts">
+      <div class="section-heading">
+        <span class="number">02</span>
+        <h2>Emergency contacts / Contacts d'urgence</h2>
+      </div>
+
+      <div class="card">
+
+        <div class="contact">
+          <div>
+            <div class="contact-name">Emergency contact 1</div>
+            <div class="contact-role">Relationship / Lien</div>
+          </div>
+          <a class="action green" href="tel:+10000000000">
+            CALL
+          </a>
+        </div>
+
+        <div class="contact">
+          <div>
+            <div class="contact-name">Emergency contact 2</div>
+            <div class="contact-role">Relationship / Lien</div>
+          </div>
+          <a class="action green" href="tel:+10000000000">
+            CALL
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- BICYCLE -->
+    <section id="bike">
+      <div class="section-heading">
+        <span class="number">03</span>
+        <h2>Found my bicycle? / Vous avez trouvé mon vélo?</h2>
+      </div>
+
+      <div class="card">
+        <div class="eyebrow">Bicycle recovery / Récupération</div>
+
+        <p class="bike-description">
+          If you have found this bicycle, please contact its
+          owner. I will gladly arrange its recovery.
+          <br><br>
+          Si vous avez trouvé ce vélo, veuillez contacter son
+          propriétaire afin d'organiser sa récupération.
+        </p>
+
+        <div class="bike-details">
+          <div>
+            <small>Brand / Marque</small>
+            <strong>Specialized</strong>
+          </div>
+          <div>
+            <small>Model / Modèle</small>
+            <strong>Crux</strong>
+          </div>
+          <div>
+            <small>Owner / Propriétaire</small>
+            <strong>Bruno</strong>
+          </div>
+          <div>
+            <small>Location / Région</small>
+            <strong>Montréal, Canada</strong>
+          </div>
+        </div>
+
+        <a class="action green" href="mailto:YOUR_EMAIL@example.com">
+          CONTACT OWNER →
+        </a>
+      </div>
+    </section>
+
+    <!-- GENERAL CONTACT -->
+    <section id="social">
+      <div class="section-heading">
+        <span class="number">04</span>
+        <h2>Other ways to reach me / Me joindre</h2>
+      </div>
+
+      <div class="socials">
+
+        <a class="social" href="mailto:YOUR_EMAIL@example.com">
+          <span>Email</span><span>↗</span>
+        </a>
+
+        <a class="social" href="https://github.com/YOUR_USERNAME">
+          <span>GitHub</span><span>↗</span>
+        </a>
+
+        <a class="social" href="https://www.linkedin.com/in/YOUR_USERNAME">
+          <span>LinkedIn</span><span>↗</span>
+        </a>
+
+        <a class="social" href="https://www.strava.com/athletes/YOUR_ID">
+          <span>Strava</span><span>↗</span>
+        </a>
+
+        <a class="social" href="https://www.instagram.com/YOUR_USERNAME">
+          <span>Instagram</span><span>↗</span>
+        </a>
+
+        <a class="social" href="https://brunopc.net">
+          <span>Website</span><span>↗</span>
+        </a>
+
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-name">Bruno Pettersen-Coulombe</div>
+      Personal emergency contact page · Montréal, Québec, Canada
+      <br>
+      Page maintained by its owner.
+    </footer>
+
+  </main>
+</body>
+</html>
